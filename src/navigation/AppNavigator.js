@@ -7,6 +7,7 @@ import VehicleListScreen from '../screens/VehicleListScreen';
 import MapScreen from '../screens/MapScreen';
 import LoginScreen from '../screens/LoginScreen';
 import DriverDashboardScreen from '../screens/DriverDashboardScreen';
+import DriverRegistrationScreen from '../screens/DriverRegistrationScreen';
 
 const Stack = createStackNavigator();
 
@@ -45,11 +46,18 @@ const AppNavigator = () => {
             </>
           )
         ) : (
-          <Stack.Screen 
-            name="Login" 
-            component={LoginScreen} 
-            options={{ headerShown: false }} 
-          />
+          <>
+            <Stack.Screen 
+              name="Login" 
+              component={LoginScreen} 
+              options={{ headerShown: false }} 
+            />
+            <Stack.Screen 
+              name="DriverRegistration" 
+              component={DriverRegistrationScreen} 
+              options={{ title: 'Registro de Conductor' }} 
+            />
+          </>
         )}
       </Stack.Navigator>
     </NavigationContainer>

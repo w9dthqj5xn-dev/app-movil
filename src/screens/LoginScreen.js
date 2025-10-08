@@ -1,9 +1,11 @@
 import React from 'react';
-import { View, Text, Button, StyleSheet } from 'react-native';
+import { View, Text, Button, StyleSheet, TouchableOpacity } from 'react-native';
 import { useAuth } from '../context/AuthContext';
+import { useNavigation } from '@react-navigation/native';
 
 const LoginScreen = () => {
   const { login } = useAuth();
+  const navigation = useNavigation();
 
   const handleLoginAsUser = () => {
     login('Usuario');
@@ -23,6 +25,9 @@ const LoginScreen = () => {
       <View style={styles.buttonContainer}>
         <Button title="Entrar como Conductor" onPress={handleLoginAsDriver} color="#841584" />
       </View>
+      <TouchableOpacity onPress={() => navigation.navigate('DriverRegistration')}>
+        <Text style={styles.registerLink}>¿Nuevo conductor? Regístrate aquí</Text>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -47,6 +52,11 @@ const styles = StyleSheet.create({
   buttonContainer: {
     width: '80%',
     marginVertical: 10,
+  },
+  registerLink: {
+    marginTop: 20,
+    color: '#007BFF',
+    fontSize: 16,
   },
 });
 
