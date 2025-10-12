@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, Button, FlatList, TextInput, Alert } from 'react-native';
+import { View, Text, StyleSheet, Button, FlatList, TextInput, Alert, SafeAreaView } from 'react-native';
 import { useBus } from '../context/BusContext';
 import * as Location from 'expo-location';
 
@@ -75,40 +75,45 @@ const VehicleListScreen = ({ navigation }) => {
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.searchContainer}>
-        <TextInput
-          style={styles.searchInput}
-          placeholder="Buscar por ID de bus o nombre de ruta..."
-          value={searchQuery}
-          onChangeText={setSearchQuery}
+    <SafeAreaView style={styles.container}>
+      <View style={styles.content}>
+        <View style={styles.searchContainer}>
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Buscar por ID de bus o nombre de ruta..."
+            value={searchQuery}
+            onChangeText={setSearchQuery}
+          />
+          <Button
+            title="Buscar Ruta Más Cercana"
+            onPress={handleFindNearest}
+          />
+          {statusMessage ? <Text style={styles.statusMessage}>{statusMessage}</Text> : null}
+        </View>
+        <FlatList
+          data={filteredBuses}
+          renderItem={renderItem}
+          keyExtractor={item => item.id}
+          contentContainerStyle={styles.listContent}
         />
-        <Button
-          title="Buscar Ruta Más Cercana"
-          onPress={handleFindNearest}
-        />
-        {statusMessage ? <Text style={styles.statusMessage}>{statusMessage}</Text> : null}
+        <View style={styles.mapButtonContainer}>
+          <Button
+            title="Ver en el Mapa"
+            onPress={() => navigation.navigate('Map')}
+          />
+        </View>
       </View>
-      <FlatList
-// ... (resto del código sin cambios)
-        data={filteredBuses}
-        renderItem={renderItem}
-        keyExtractor={item => item.id}
-        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 10 }}
-      />
-      <Button
-        title="Ver en el Mapa"
-        onPress={() => navigation.navigate('Map')}
-      />
-    </View>
+    </SafeAreaView>
   );
 };
 
 const styles = StyleSheet.create({
-// ... (código de estilos sin cambios)
   container: {
     flex: 1,
     backgroundColor: '#f5f5f5',
+  },
+  content: {
+    flex: 1,
   },
   searchContainer: {
     padding: 20,
@@ -128,6 +133,11 @@ const styles = StyleSheet.create({
     marginTop: 10,
     textAlign: 'center',
     color: 'gray',
+  },
+  listContent: {
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    paddingBottom: 20,
   },
   itemContainer: {
     backgroundColor: '#fff',
@@ -155,6 +165,13 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#666',
     marginTop: 5,
+  },
+  mapButtonContainer: {
+    backgroundColor: '#fff',
+    paddingVertical: 15,
+    paddingHorizontal: 20,
+    borderTopWidth: 1,
+    borderTopColor: '#eee',
   },
 });
 

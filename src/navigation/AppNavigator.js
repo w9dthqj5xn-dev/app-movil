@@ -36,7 +36,7 @@ const AppNavigator = () => {
               <Stack.Screen 
                 name="VehicleList" 
                 component={VehicleListScreen} 
-                options={{ title: 'Lista de Vehículos' }} 
+                options={{ title: 'Lista de Transporte' }} 
               />
               <Stack.Screen 
                 name="Map" 

@@ -1,11 +1,13 @@
 {
   "expo": {
-    "name": "app-movil",
-    "slug": "app-movil",
+    "name": "TransporteDR - Monitoreo de Transporte",
+    "slug": "transporte-dr",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "description": "Aplicación para monitorear el transporte público en República Dominicana. Encuentra rutas de autobuses, ubicaciones en tiempo real y planifica tu viaje.",
+    "privacy": "public",
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
@@ -15,14 +17,20 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.demouniversidad.transportedr"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
       },
-      "package": "com.demouniversidad.appmovil"
+      "package": "com.demouniversidad.transportedr",
+      "versionCode": 1,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
